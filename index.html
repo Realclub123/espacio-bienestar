@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Real Club – Espacio Bienestar en Victoria, San Fernando. Entrenamiento personalizado y rehabilitación física para adultos mayores. Atención cercana y turnos fijos." />
+  <link rel="canonical" href="https://realclub123.github.io/espacio-bienestar/" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Real Club – Espacio Bienestar" />
+  <meta property="og:url" content="https://realclub123.github.io/espacio-bienestar/" />
+  <meta property="og:title" content="Real Club – Espacio Bienestar | Adultos Mayores en Victoria" />
+  <meta property="og:description" content="Entrenamiento personalizado y rehabilitación física para adultos mayores en Victoria, San Fernando. Turnos fijos y atención cercana." />
+  <meta name="theme-color" content="#FAF8F4" id="metaThemeColor" />
+  <title>Real Club – Espacio Bienestar | Entrenamiento y Rehabilitación para Adultos Mayores en Victoria</title>
+
+  <!-- Favicon SVG autocontenido (Monograma RC en dorado satinado) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322201E'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23C8A464' stroke-width='1.5' stroke-opacity='0.55'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='25' font-weight='600' letter-spacing='1' fill='%23F4F0E8'%3ERC%3C/text%3E%3C/svg%3E" />
+
+  <!-- Evitar parpadeo de tema antes de renderizar -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('rc-bienestar-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. TOKENS DE DISEÑO — PALETA CÁLIDA EDITORIAL (SIN VERDE OLIVA)
+       Modo Claro por defecto: Blanco cálido, beige arena, dorado oscuro satinado, gris carbón
+       Modo Oscuro opcional: Grafito cálido y dorado satinado luminoso
+       ========================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-canvas: #FAF8F4;
+      --bg-sand: #F2EDE3;
+      --bg-sand-deep: #E9E1D3;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #FDFBF7;
+      --bg-header: rgba(250, 248, 244, 0.92);
+
+      --text-primary: #22201E;
+      --text-secondary: #4E4942;
+      --text-muted: #6E675E;
+
+      --gold-satin: #8C6A2E;
+      --gold-hover: #735521;
+      --gold-border: #C9B184;
+      --gold-soft: #F6EFE0;
+      --gold-badge-text: #5E4519;
+
+      --border-subtle: #E3DBD0;
+      --border-strong: #CFC4B4;
+
+      --btn-primary-bg: #22201E;
+      --btn-primary-text: #FAF8F4;
+      --btn-primary-hover: #383430;
+
+      --btn-gold-bg: #8C6A2E;
+      --btn-gold-text: #FFFFFF;
+      --btn-gold-hover: #735521;
+
+      --shadow-card: 0 10px 30px rgba(34, 32, 30, 0.045);
+      --shadow-featured: 0 18px 40px rgba(140, 106, 46, 0.11);
+      --focus-ring: 0 0 0 3px rgba(140, 106, 46, 0.38);
+
+      --map-bg: #F5F0E6;
+      --map-grid: #E4DCCB;
+      --map-avenue: #D7CCB8;
+      --map-label: #686055;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #171615;
+      --bg-sand: #1F1E1C;
+      --bg-sand-deep: #292724;
+      --bg-surface: #23211F;
+      --bg-elevated: #2A2825;
+      --bg-header: rgba(23, 22, 21, 0.92);
+
+      --text-primary: #F4F0E8;
+      --text-secondary: #CCC5B9;
+      --text-muted: #A39B8E;
+
+      --gold-satin: #C9A668;
+      --gold-hover: #DAB97E;
+      --gold-border: #7A633A;
+      --gold-soft: #2D271D;
+      --gold-badge-text: #E6C992;
+
+      --border-subtle: #33302C;
+      --border-strong: #47423B;
+
+      --btn-primary-bg: #C9A668;
+      --btn-primary-text: #171615;
+      --btn-primary-hover: #DAB97E;
+
+      --btn-gold-bg: #C9A668;
+      --btn-gold-text: #171615;
+      --btn-gold-hover: #DAB97E;
+
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.28);
+      --shadow-featured: 0 20px 44px rgba(0, 0, 0, 0.42);
+      --focus-ring: 0 0 0 3px rgba(201, 166, 104, 0.45);
+
+      --map-bg: #1D1C1A;
+      --map-grid: #292724;
+      --map-avenue: #35322D;
+      --map-label: #B5ADA0;
+    }
+
+    /* ==========================================================================
+       2. BASE, TIPOGRAFÍA Y ACCESIBILIDAD PARA ADULTOS MAYORES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 18px; /* Base generosa para lectura cómoda */
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif-display {
+      font-family: 'Georgia', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    p {
+      color: var(--text-secondary);
+      max-width: 66ch;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      border-radius: 8px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 2000;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-sand {
+      background-color: var(--bg-sand);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+      max-width: 740px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold-satin);
+      margin-bottom: 12px;
+    }
+
+    .section-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--gold-satin);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       3. BOTONES (ÁREAS TÁCTILES AMPLIAS >= 54PX PARA CELULAR)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1.5px solid var(--btn-primary-bg);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--btn-primary-hover);
+      border-color: var(--btn-primary-hover);
+    }
+
+    .btn-gold {
+      background-color: var(--btn-gold-bg);
+      color: var(--btn-gold-text);
+      border: 1.5px solid var(--btn-gold-bg);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--btn-gold-hover);
+      border-color: var(--btn-gold-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold-satin);
+      background-color: var(--gold-soft);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 9px 18px;
+      font-size: 0.92rem;
+      border-radius: 10px;
+    }
+
+    .icon-svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       4. HEADER / BARRA DE NAVEGACIÓN FIJA
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 82px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand-monogram {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      border: 1.5px solid var(--gold-satin);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-family: 'Georgia', serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--gold-satin);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 8px 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--text-primary);
+      border-bottom-color: var(--gold-satin);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--gold-satin);
+      background-color: var(--gold-soft);
+    }
+
+    .theme-toggle .icon-moon {
+      display: inline-block;
+    }
+    .theme-toggle .icon-sun {
+      display: none;
+    }
+    [data-theme="dark"] .theme-toggle .icon-moon {
+      display: none;
+    }
+    [data-theme="dark"] .theme-toggle .icon-sun {
+      display: inline-block;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    /* Menú desplegable móvil */
+    .mobile-nav {
+      display: none;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 16px 24px 24px;
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mobile-nav-link:hover {
+      border-color: var(--gold-satin);
+    }
+
+    /* ==========================================================================
+       5. HERO (PORTADA)
+       ========================================================================== */
+    .hero {
+      padding: 72px 0 84px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-badge-text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4.1vw, 3.25rem);
+      line-height: 1.16;
+      margin-bottom: 22px;
+      max-width: 18ch;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.08rem, 1.5vw, 1.24rem);
+      color: var(--text-secondary);
+      line-height: 1.62;
+      margin-bottom: 34px;
+      max-width: 50ch;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 500;
+    }
+
+    .hero-trust-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--gold-satin);
+      flex-shrink: 0;
+    }
+
+    /* Tarjeta editorial derecha: Ficha de Cuidado en cada sesión */
+    .sanctuary-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--gold-satin);
+      border-radius: 18px;
+      padding: 32px 30px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sanctuary-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 22px;
+    }
+
+    .sanctuary-card-title {
+      font-family: 'Georgia', serif;
+      font-size: 1.28rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .sanctuary-card-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Resumen visual de las etapas de cada sesión */
+    .capacity-visual {
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .capacity-dots-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .person-slot {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 8px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .person-slot svg {
+      width: 17px;
+      height: 17px;
+      color: var(--gold-satin);
+    }
+
+    .capacity-caption {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .sanctuary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sanctuary-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .sanctuary-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--gold-soft);
+      color: var(--gold-satin);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       6. PLANES Y VALORES MENSUALES (SECCIÓN 3 - BIEN ARRIBA)
+       ========================================================================== */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 34px 28px 30px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease;
+    }
+
+    .plan-card:hover {
+      border-color: var(--gold-border);
+    }
+
+    .plan-card-featured {
+      border: 2px solid var(--gold-satin);
+      background-color: var(--bg-elevated);
+      box-shadow: var(--shadow-featured);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -15px;
+      left: 28px;
+      background-color: var(--gold-satin);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 5px 15px;
+      border-radius: 999px;
+    }
+
+    [data-theme="dark"] .plan-badge {
+      color: #171615;
+    }
+
+    .plan-freq {
+      font-family: 'Georgia', serif;
+      font-size: 1.42rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .plan-sessions-meta {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .plan-price-box {
+      padding: 20px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 22px;
+    }
+
+    .plan-price-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .plan-price-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .plan-price-amount {
+      font-family: 'Georgia', serif;
+      font-size: 2.45rem;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .plan-price-period {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .plan-cash-discount {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-badge-text);
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-features li::before {
+      content: "•";
+      color: var(--gold-satin);
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+
+    .plan-cta {
+      width: 100%;
+    }
+
+    .plans-note-box {
+      margin-top: 28px;
+      padding: 20px 24px;
+      border-radius: 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--gold-satin);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .plans-note-icon {
+      color: var(--gold-satin);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .plans-note-text {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 100%;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       7. ¿CÓMO TRABAJAMOS? (DIFERENCIALES)
+       ========================================================================== */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 32px 30px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pillar-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-satin);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pillar-icon-wrap svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .pillar-title {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+    }
+
+    .pillar-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    /* ==========================================================================
+       8. HORARIOS DE ATENCIÓN Y TURNOS FIJOS
+       ========================================================================== */
+    .schedule-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .schedule-summary-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .schedule-days-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background-color: var(--gold-soft);
+      color: var(--gold-badge-text);
+      border: 1px solid var(--gold-border);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .schedule-hours-big {
+      font-family: 'Georgia', serif;
+      font-size: clamp(1.55rem, 2.5vw, 2rem);
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .modality-callout {
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .modality-callout-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .schedule-bands-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 34px 30px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .band-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .band-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .band-title {
+      font-family: 'Georgia', serif;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
+
+    .band-range {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold-satin);
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .slot-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 62px;
+      padding: 10px 8px;
+      border-radius: 11px;
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border-strong);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .slot-btn:hover,
+    .slot-btn.is-selected {
+      border-color: var(--gold-satin);
+      background-color: var(--gold-soft);
+    }
+
+    .slot-time {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .slot-cap {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .slot-helper {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       9. PREGUNTAS FRECUENTES PARA FAMILIARES Y ALUMNOS (ACORDEÓN)
+       ========================================================================== */
+    .faq-wrapper {
+      max-width: 860px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.is-open {
+      border-color: var(--gold-border);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 68px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      text-align: left;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .faq-trigger:hover {
+      background-color: var(--bg-elevated);
+    }
+
+    .faq-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-satin);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+      background-color: var(--gold-soft);
+      border-color: var(--gold-satin);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 24px 24px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      border-top: 1px solid transparent;
+    }
+
+    .faq-item.is-open .faq-answer {
+      padding-top: 16px;
+      border-top-color: var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       10. UBICACIÓN EN VICTORIA Y CONTACTO DIRECTO
+       ========================================================================== */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .location-info-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .location-details-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .location-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .location-detail-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-satin);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .location-detail-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: block;
+    }
+
+    .location-detail-value {
+      font-size: 1.06rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Mapa esquemático editorial 100% offline + enlace a Google Maps */
+    .map-visual-card {
+      background-color: var(--bg-sand);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    .map-svg-wrap {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+    }
+
+    .map-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .map-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       11. FOOTER Y ACCESO RÁPIDO A WHATSAPP
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-sand);
+      border-top: 1px solid var(--border-strong);
+      padding: 56px 0 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-brand-desc {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 42ch;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 26px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-satin);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Botón flotante sobrio en dorado oscuro / carbón (sin verde chillón) */
+    .floating-wa {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1.5px solid var(--gold-satin);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-2px);
+      background-color: var(--btn-primary-hover);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE (ADAPTACIÓN A TABLETS Y CELULARES)
+       ========================================================================== */
+    @media (max-width: 1060px) {
+      .main-nav {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .hero-grid,
+      .schedule-layout,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+      .plans-grid {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .plan-card-featured {
+        order: -1; /* En celular mostramos primero o bien destacado, o respetamos 1, 2, 3 */
+      }
+    }
+
+    @media (max-width: 1060px) {
+      /* Mantener orden natural 1x, 2x, 3x para comparación clara de adultos mayores */
+      .plan-card-featured {
+        order: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      html {
+        font-size: 17px;
+      }
+      .section {
+        padding: 64px 0;
+      }
+      .hero {
+        padding: 44px 0 60px;
+      }
+      .header-cta-desktop {
+        display: none;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+      .slots-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-cta-group {
+        flex-direction: column;
+      }
+      .hero-cta-group .btn,
+      .location-actions .btn {
+        width: 100%;
+      }
+      .brand-name {
+        font-size: 0.98rem;
+      }
+      .brand-sub {
+        font-size: 0.78rem;
+      }
+      .floating-wa span {
+        display: none;
+      }
+      .floating-wa {
+        width: 58px;
+        height: 58px;
+        padding: 0;
+        justify-content: center;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .container {
+        padding: 0 18px;
+      }
+      .theme-toggle-label {
+        display: none;
+      }
+      .person-slot {
+        font-size: 0.78rem;
+        padding: 9px 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ========================================================================
+       1. HEADER / BARRA DE NAVEGACIÓN FIJA
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Real Club – Espacio Bienestar, volver al inicio">
+        <span class="brand-monogram" aria-hidden="true">RC</span>
+        <span class="brand-text">
+          <span class="brand-name">Real Club</span>
+          <span class="brand-sub">Espacio Bienestar</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#planes" class="nav-link">Planes</a>
+        <a href="#propuesta" class="nav-link">Propuesta</a>
+        <a href="#horarios" class="nav-link">Horarios</a>
+        <a href="#preguntas-frecuentes" class="nav-link">Preguntas Frecuentes</a>
+        <a href="#ubicacion" class="nav-link">Ubicación</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggleBtn"
+          aria-label="Cambiar entre modo claro y modo oscuro"
+          aria-pressed="false"
+        >
+          <!-- Ícono Luna (visible en modo claro) -->
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Ícono Sol (visible en modo oscuro) -->
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span class="theme-toggle-label" id="themeToggleLabel">Oscuro</span>
+        </button>
+
+        <a
+          href="https://wa.me/5491127838713?text=Hola%2C%20quiero%20reservar%20un%20turno%20o%20hacer%20una%20consulta%20para%20Real%20Club%20%E2%80%93%20Espacio%20Bienestar%20en%20Victoria."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold btn-sm header-cta-desktop js-wa-link"
+          data-wa-msg="Hola, quiero reservar un turno o hacer una consulta para Real Club – Espacio Bienestar en Victoria."
+        >
+          Reservar Turno
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg class="icon-svg" id="menuIconOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-svg" id="menuIconClose" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil accesible con botones grandes -->
+    <div class="mobile-nav" id="mobileNavDrawer">
+      <ul class="mobile-nav-list">
+        <li><a href="#planes" class="mobile-nav-link">Planes y Valores</a></li>
+        <li><a href="#propuesta" class="mobile-nav-link">Propuesta</a></li>
+        <li><a href="#horarios" class="mobile-nav-link">Horarios</a></li>
+        <li><a href="#preguntas-frecuentes" class="mobile-nav-link">Preguntas Frecuentes</a></li>
+        <li><a href="#ubicacion" class="mobile-nav-link">Ubicación</a></li>
+      </ul>
+      <a
+        href="https://wa.me/5491127838713?text=Hola%2C%20quiero%20reservar%20un%20turno%20o%20hacer%20una%20consulta%20para%20Real%20Club%20%E2%80%93%20Espacio%20Bienestar%20en%20Victoria."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-gold js-wa-link"
+        style="width: 100%;"
+        data-wa-msg="Hola, quiero reservar un turno o hacer una consulta para Real Club – Espacio Bienestar en Victoria."
+      >
+        Reservar Turno por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ======================================================================
+         2. HERO (PORTADA)
+         ====================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-location-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Victoria, San Fernando · Zona Norte</span>
+          </div>
+
+          <h1 class="hero-title">
+            Entrenamiento personalizado y rehabilitación física para adultos mayores
+          </h1>
+
+          <p class="hero-subtitle">
+            Atención cercana, turnos fijos y grupos reducidos en un espacio tranquilo en Victoria.
+          </p>
+
+          <div class="hero-cta-group">
+            <a
+              href="https://wa.me/5491127838713?text=Hola%2C%20quiero%20consultar%20sobre%20entrenamiento%20personalizado%20y%20rehabilitaci%C3%B3n%20para%20adultos%20mayores%20en%20Real%20Club%20Espacio%20Bienestar%20Victoria."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary js-wa-link"
+              data-wa-msg="Hola, quiero consultar sobre entrenamiento personalizado y rehabilitación para adultos mayores en Real Club Espacio Bienestar Victoria."
+            >
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              Consultar por WhatsApp
+            </a>
+
+            <a href="#planes" class="btn btn-secondary">
+              Ver Planes y Valores
+            </a>
+          </div>
+
+          <div class="hero-trust-strip" aria-label="Características principales del estudio">
+            <span class="hero-trust-item">
+              <span class="hero-trust-dot" aria-hidden="true"></span>
+              Sin ruidos ni multitudes
+            </span>
+            <span class="hero-trust-item">
+              <span class="hero-trust-dot" aria-hidden="true"></span>
+              Control de presión y ficha inicial
+            </span>
+            <span class="hero-trust-item">
+              <span class="hero-trust-dot" aria-hidden="true"></span>
+              Lunes a viernes con horario fijo
+            </span>
+          </div>
+        </div>
+
+        <!-- Ficha visual de cuidado en cada sesión -->
+        <aside class="sanctuary-card" aria-label="Cómo es cada encuentro en nuestro estudio">
+          <div class="sanctuary-card-header">
+            <div>
+              <h2 class="sanctuary-card-title">Cómo es cada turno</h2>
+              <p class="sanctuary-card-sub">Sesiones de 60 minutos · Lanusse 818, Victoria</p>
+            </div>
+          </div>
+
+          <div class="capacity-visual">
+            <div class="capacity-dots-row" aria-hidden="true">
+              <div class="person-slot">
+                <span>Control inicial</span>
+              </div>
+              <div class="person-slot">
+                <span>Rutina guiada</span>
+              </div>
+              <div class="person-slot">
+                <span>Movilidad</span>
+              </div>
+            </div>
+            <p class="capacity-caption">
+              <strong>Acompañamiento profesional constante:</strong> nunca entrenás solo ni perdés supervisión durante toda la sesión.
+            </p>
+          </div>
+
+          <ul class="sanctuary-list">
+            <li>
+              <span class="sanctuary-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span><strong>Evaluación al ingresar:</strong> revisamos movilidad, antecedentes médicos y signos vitales.</span>
+            </li>
+            <li>
+              <span class="sanctuary-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span><strong>Rutina propia y progresiva:</strong> ejercicios seguros para recuperar fuerza, equilibrio y confianza al caminar.</span>
+            </li>
+            <li>
+              <span class="sanctuary-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span><strong>Comunicación abierta con la familia:</strong> acompañamos tanto al alumno como a sus familiares.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. PLANES Y VALORES MENSUALES (JUSTO DESPUÉS DEL HERO)
+         ====================================================================== -->
+    <section class="section section-sand" id="planes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Aranceles claros</span>
+          <h2 class="section-title">Planes y Valores Mensuales</h2>
+          <p class="section-lead">
+            Elegí la frecuencia semanal recomendada según tus objetivos o la indicación de tu médico. Todos los planes incluyen seguimiento individual en turnos fijos.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <!-- PLAN 1 VEZ POR SEMANA -->
+          <article class="plan-card" aria-label="Plan de 1 vez por semana">
+            <h3 class="plan-freq">1 vez por semana</h3>
+            <p class="plan-sessions-meta">4 encuentros mensuales · Turno fijo de 1 hora</p>
+
+            <div class="plan-price-box">
+              <span class="plan-price-label">Valor mensual por transferencia</span>
+              <div class="plan-price-main">
+                <span class="plan-price-amount">$45.000</span>
+                <span class="plan-price-period">/ mes</span>
+              </div>
+              <div class="plan-cash-discount">
+                <span>$40.000 con descuento en efectivo</span>
+              </div>
+            </div>
+
+            <ul class="plan-features">
+              <li>Ideal para comenzar de forma gradual y retomar el movimiento</li>
+              <li>Día y horario fijo reservado todas las semanas</li>
+              <li>Seguimiento cercano y ejercicios adaptados a tu ritmo</li>
+            </ul>
+
+            <a
+              href="https://wa.me/5491127838713?text=Hola%2C%20quiero%20consultar%20disponibilidad%20para%20el%20plan%20de%201%20vez%20por%20semana%20en%20Real%20Club%20Espacio%20Bienestar%20Victoria"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary plan-cta js-wa-link"
+              data-wa-msg="Hola, quiero consultar disponibilidad para el plan de 1 vez por semana en Real Club Espacio Bienestar Victoria"
+            >
+              Consultar plan 1 vez / sem
+            </a>
+          </article>
+
+          <!-- PLAN 2 VECES POR SEMANA (MÁS ELEGIDO) -->
+          <article class="plan-card plan-card-featured" aria-label="Plan de 2 veces por semana, más elegido">
+            <span class="plan-badge">Más elegido</span>
+            <h3 class="plan-freq">2 veces por semana</h3>
+            <p class="plan-sessions-meta">8 encuentros mensuales · Turnos fijos de 1 hora</p>
+
+            <div class="plan-price-box">
+              <span class="plan-price-label">Valor mensual por transferencia</span>
+              <div class="plan-price-main">
+                <span class="plan-price-amount">$75.000</span>
+                <span class="plan-price-period">/ mes</span>
+              </div>
+              <div class="plan-cash-discount">
+                <span>$70.000 con descuento en efectivo</span>
+              </div>
+            </div>
+
+            <ul class="plan-features">
+              <li>Frecuencia óptima para ganar fuerza, equilibrio y movilidad</li>
+              <li>Dos días y horarios fijos para sostener el hábito</li>
+              <li>Seguimiento continuo y adaptación clase a clase</li>
+            </ul>
+
+            <a
+              href="https://wa.me/5491127838713?text=Hola%2C%20quiero%20consultar%20disponibilidad%20para%20el%20plan%20de%202%20veces%20por%20semana%20en%20Real%20Club%20Espacio%20Bienestar%20Victoria"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold plan-cta js-wa-link"
+              data-wa-msg="Hola, quiero consultar disponibilidad para el plan de 2 veces por semana en Real Club Espacio Bienestar Victoria"
+            >
+              Consultar plan 2 veces / sem
+            </a>
+          </article>
+
+          <!-- PLAN 3 VECES POR SEMANA -->
+          <article class="plan-card" aria-label="Plan de 3 veces por semana">
+            <h3 class="plan-freq">3 veces por semana</h3>
+            <p class="plan-sessions-meta">12 encuentros mensuales · Turnos fijos de 1 hora</p>
+
+            <div class="plan-price-box">
+              <span class="plan-price-label">Valor mensual por transferencia</span>
+              <div class="plan-price-main">
+                <span class="plan-price-amount">$95.000</span>
+                <span class="plan-price-period">/ mes</span>
+              </div>
+              <div class="plan-cash-discount">
+                <span>$90.000 con descuento en efectivo</span>
+              </div>
+            </div>
+
+            <ul class="plan-features">
+              <li>Recomendado para rehabilitación activa y fortalecimiento integral</li>
+              <li>Tres días y horarios fijos de acompañamiento cercano</li>
+              <li>Progresión cuidada con control permanente</li>
+            </ul>
+
+            <a
+              href="https://wa.me/5491127838713?text=Hola%2C%20quiero%20consultar%20disponibilidad%20para%20el%20plan%20de%203%20veces%20por%20semana%20en%20Real%20Club%20Espacio%20Bienestar%20Victoria"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary plan-cta js-wa-link"
+              data-wa-msg="Hola, quiero consultar disponibilidad para el plan de 3 veces por semana en Real Club Espacio Bienestar Victoria"
+            >
+              Consultar plan 3 veces / sem
+            </a>
+          </article>
+        </div>
+
+        <!-- Nota aclaratoria solicitada -->
+        <div class="plans-note-box" role="note">
+          <svg class="icon-svg plans-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <p class="plans-note-text">
+            Los valores de lista corresponden a transferencia. Abonando en efectivo accedés al descuento ($40.000 / $70.000 / $90.000). Los cupos son limitados para garantizar la atención personalizada en cada horario.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ¿CÓMO TRABAJAMOS? (DIFERENCIALES)
+         ====================================================================== -->
+    <section class="section" id="propuesta">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Nuestra propuesta</span>
+          <h2 class="section-title">¿Cómo trabajamos?</h2>
+          <p class="section-lead">
+            Diseñamos un entorno sereno, luminoso y sin apuros, donde cada ejercicio tiene un propósito concreto para tu bienestar diario.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Diferencial 1 -->
+          <article class="pillar-card">
+            <div class="pillar-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="pillar-title">Grupos reducidos y atención cercana</h3>
+            <p class="pillar-desc">
+              Seguimiento real y cuidado constante. Al trabajar en un entorno tranquilo y sin multitudes observamos cada postura, asistimos cada movimiento y respetamos tus pausas.
+            </p>
+          </article>
+
+          <!-- Diferencial 2 -->
+          <article class="pillar-card">
+            <div class="pillar-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <h3 class="pillar-title">100% personalizado</h3>
+            <p class="pillar-desc">
+              Ejercicios adaptados a la condición, movilidad y objetivos de cada alumno. Cada persona cuenta con una planificación individual y progresiva que avanza a su propio ritmo.
+            </p>
+          </article>
+
+          <!-- Diferencial 3 -->
+          <article class="pillar-card">
+            <div class="pillar-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+            </div>
+            <h3 class="pillar-title">Evaluación inicial y apto físico</h3>
+            <p class="pillar-desc">
+              Ingreso cuidado con ficha médica/funcional y control de signos (como presión arterial). Conversamos sobre cirugías previas, medicación o indicaciones médicas antes de empezar.
+            </p>
+          </article>
+
+          <!-- Diferencial 4 -->
+          <article class="pillar-card">
+            <div class="pillar-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 class="pillar-title">Enfoque en salud y autonomía</h3>
+            <p class="pillar-desc">
+              Prevención de caídas, fuerza funcional, movilidad y rehabilitación. Trabajamos para que subir escaleras, levantarte de una silla o salir a caminar sea cada día más seguro y natural.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. HORARIOS DE ATENCIÓN
+         ====================================================================== -->
+    <section class="section section-sand" id="horarios">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Organización semanal</span>
+          <h2 class="section-title">Horarios de Atención</h2>
+          <p class="section-lead">
+            Trabajamos con turnos organizados de una hora para asegurar puntualidad, orden y dedicación plena en cada encuentro.
+          </p>
+        </div>
+
+        <div class="schedule-layout">
+          <div class="schedule-summary-card">
+            <div>
+              <span class="schedule-days-badge">Lunes a Viernes</span>
+              <p class="schedule-hours-big">
+                De 8:00 a 12:00 hs<br />
+                y de 13:00 a 17:00 hs
+              </p>
+              <p>
+                Podés elegir horarios por la mañana o por la tarde según tu rutina diaria y comodidad para trasladarte.
+              </p>
+            </div>
+
+            <div class="modality-callout">
+              <p class="modality-callout-title">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold-satin);" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Modalidad: Turnos fijos
+              </p>
+              <p style="font-size: 0.95rem;">
+                Elegís tus días y horario fijo para mantener la constancia y el seguimiento profesional semana tras semana, con tu lugar siempre reservado.
+              </p>
+            </div>
+          </div>
+
+          <!-- Selector interactivo opcional de franja horaria para facilitar la consulta -->
+          <div class="schedule-bands-card">
+            <div class="band-block">
+              <div class="band-header">
+                <h3 class="band-title">Franja Mañana</h3>
+                <span class="band-range">8:00 a 12:00 hs</span>
+              </div>
+              <div class="slots-grid" role="group" aria-label="Turnos de la mañana">
+                <button type="button" class="slot-btn" data-slot="08:00 hs">
+                  <span class="slot-time">08:00</span>
+                  <span class="slot-cap">Turno fijo</span>
+                </button>
+                <button type="button" class="slot-btn" data-slot="09:00 hs">
+                  <span class="slot-time">09:00</span>
+                  <span class="slot-cap">Turno fijo</span>
+                </button>
+                <button type="button" class="slot-btn" data-slot="10:00 hs">
+                  <span class="slot-time">10:00</span>
+                  <span class="slot-cap">Turno fijo</span>
+                </button>
+                <button type="button" class="slot-btn" data-slot="11:00 hs">
+                  <span class="slot-time">11:00</span>
+                  <span class="slot-cap">Turno fijo</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="band-block">
+              <div class="band-header">
+                <h3 class="band-title">Franja Tarde</h3>
+                <span class="band-range">13:00 a 17:00 hs</span>
+              </div>
+              <div class="slots-grid" role="group" aria-label="Turnos de la tarde">
+                <button type="button" class="slot-btn" data-slot="13:00 hs">
+                  <span class="slot-time">13:00</span>
+                  <span class="slot-cap">Turno fijo</span>
+                </button>
+                <button type="button" class="slot-btn" data-slot="14:00 hs">
+                  <span class="slot-time">14:00</span>
+                  <span class="slot-cap">Turno fijo</span>
+                </button>
+                <button type="button" class="slot-btn" data-slot="15:00 hs">
+                  <span class="slot-time">15:00</span>
+                  <span class="slot-cap">Turno fijo</span>
+                </button>
+                <button type="button" class="slot-btn" data-slot="16:00 hs">
+                  <span class="slot-time">16:00</span>
+                  <span class="slot-cap">Turno fijo</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="slot-helper" id="slotHelperText">
+              Podés tocar un horario arriba para preseleccionarlo o consultar directamente disponibilidad general:
+            </p>
+
+            <a
+              href="https://wa.me/5491127838713?text=Hola%2C%20quiero%20consultar%20qu%C3%A9%20d%C3%ADas%20y%20horarios%20fijos%20tienen%20disponibles%20en%20Real%20Club%20Espacio%20Bienestar%20Victoria."
+              target="_blank"
+              rel="noopener noreferrer"
+              id="scheduleWaBtn"
+              class="btn btn-primary js-wa-link"
+              data-wa-msg="Hola, quiero consultar qué días y horarios fijos tienen disponibles en Real Club Espacio Bienestar Victoria."
+            >
+              Consultar disponibilidad de horarios
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SECCIÓN DE CONFIANZA PARA FAMILIARES (FAQ INTERACTIVO EN ACORDEÓN)
+         ====================================================================== -->
+    <section class="section" id="preguntas-frecuentes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Tranquilidad para vos y tu familia</span>
+          <h2 class="section-title">Preguntas Frecuentes</h2>
+          <p class="section-lead">
+            Sabemos que elegir un lugar de cuidado físico para uno mismo o para un familiar requiere confianza. Acá respondemos las dudas más habituales.
+          </p>
+        </div>
+
+        <div class="faq-wrapper">
+          <div class="faq-list">
+            <!-- FAQ 1 -->
+            <div class="faq-item is-open">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="true"
+                  aria-controls="faq-panel-1"
+                  id="faq-btn-1"
+                >
+                  <span>¿Se necesita experiencia previa?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                <div class="faq-panel-inner">
+                  <div class="faq-answer">
+                    No, adaptamos cada rutina desde cero. Muchos de nuestros alumnos comienzan sin haber asistido nunca a un gimnasio o retoman la actividad después de años de inactividad o de una recuperación médica. Vamos paso a paso, explicando y acompañando cada ejercicio con paciencia.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-2"
+                  id="faq-btn-2"
+                >
+                  <span>¿Qué debo llevar a la primera clase?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+                <div class="faq-panel-inner">
+                  <div class="faq-answer">
+                    Ropa cómoda, calzado cerrado estable (zapatillas deportivas), una botellita de agua y el apto médico o estudios recientes si los tenés. En el primer encuentro realizamos tu ficha médica y funcional, tomamos la presión arterial y conversamos sobre cómo te sentís.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-3"
+                  id="faq-btn-3"
+                >
+                  <span>¿Puedo coordinar una entrevista o reserva para un familiar?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+                <div class="faq-panel-inner">
+                  <div class="faq-answer">
+                    Sí, por supuesto. Habitualmente nos escriben hijos, nietos o familiares para contarnos la situación de su mamá, papá o abuelo, conocer el estudio en Victoria y elegir juntos el horario más cómodo. Podés acompañarlo en su primera visita para conocer cómo trabajamos con total tranquilidad.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-4"
+                  id="faq-btn-4"
+                >
+                  <span>¿Trabajan con dolores articulares, artrosis o rehabilitación post-operatoria?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+                <div class="faq-panel-inner">
+                  <div class="faq-answer">
+                    Sí. Recibimos alumnos con reemplazos o cirugías de cadera y rodilla (con alta para actividad física/rehabilitación), molestias lumbares, artrosis, osteopenia o pérdida de estabilidad. Respetamos siempre las pautas indicadas por su médico traumatólogo, clínico o kinesiólogo.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-5"
+                  id="faq-btn-5"
+                >
+                  <span>¿Qué sucede si tengo un turno médico y no puedo asistir un día?</span>
+                  <span class="faq-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  </span>
+                </button>
+              </h3>
+              <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+                <div class="faq-panel-inner">
+                  <div class="faq-answer">
+                    Avisándonos con anticipación por WhatsApp, buscamos coordinar la recuperación dentro del mes en otro horario que cuente con lugar disponible.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. UBICACIÓN Y RESERVA DE TURNO
+         ====================================================================== -->
+    <section class="section section-sand" id="ubicacion">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Dónde estamos</span>
+          <h2 class="section-title">Un espacio tranquilo en Victoria</h2>
+          <p class="section-lead">
+            Te esperamos en nuestro estudio de San Fernando, en una cuadra serena y de fácil acceso para llegar caminando, en auto o con un familiar.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-info-card">
+            <ul class="location-details-list">
+              <li class="location-detail-item">
+                <span class="location-detail-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div>
+                  <span class="location-detail-label">Dirección</span>
+                  <span class="location-detail-value">Lanusse 818, Victoria · San Fernando (Zona Norte, Buenos Aires)</span>
+                </div>
+              </li>
+
+              <li class="location-detail-item">
+                <span class="location-detail-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <span class="location-detail-label">Días y franjas de atención</span>
+                  <span class="location-detail-value">Lunes a Viernes de 8:00 a 12:00 hs y de 13:00 a 17:00 hs</span>
+                </div>
+              </li>
+
+              <li class="location-detail-item">
+                <span class="location-detail-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="location-detail-label">Atención y turnos por WhatsApp</span>
+                  <span class="location-detail-value">+54 9 11 2783-8713</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="location-actions">
+              <a
+                href="https://wa.me/5491127838713?text=Hola%2C%20quiero%20coordinar%20una%20consulta%20o%20reservar%20turno%20en%20Real%20Club%20Espacio%20Bienestar%20(Lanusse%20818%2C%20Victoria)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold js-wa-link"
+                data-wa-msg="Hola, quiero coordinar una consulta o reservar turno en Real Club Espacio Bienestar (Lanusse 818, Victoria)."
+              >
+                Escribirnos por WhatsApp
+              </a>
+
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Lanusse+818,+Victoria,+San+Fernando,+Buenos+Aires"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                Abrir en Google Maps
+              </a>
+            </div>
+          </div>
+
+          <!-- Plano esquemático autocontenido (funciona 100% sin conexión) -->
+          <div class="map-visual-card">
+            <div class="map-svg-wrap">
+              <svg viewBox="0 0 520 310" role="img" aria-label="Plano de referencia de Lanusse 818 en Victoria, San Fernando">
+                <rect width="520" height="310" style="fill: var(--map-bg);" />
+                <!-- Cuadrícula urbana suave -->
+                <g style="stroke: var(--map-grid);" stroke-width="14" fill="none">
+                  <line x1="0" y1="80" x2="520" y2="80" />
+                  <line x1="0" y1="175" x2="520" y2="175" />
+                  <line x1="0" y1="260" x2="520" y2="260" />
+                  <line x1="115" y1="0" x2="115" y2="310" />
+                  <line x1="270" y1="0" x2="270" y2="310" />
+                  <line x1="420" y1="0" x2="420" y2="310" />
+                </g>
+                <!-- Avenida principal de referencia -->
+                <line x1="0" y1="175" x2="520" y2="175" style="stroke: var(--map-avenue);" stroke-width="20" />
+                <line x1="270" y1="0" x2="270" y2="310" style="stroke: var(--map-avenue);" stroke-width="18" />
+
+                <!-- Etiquetas de referencia barrial -->
+                <text x="192" y="179" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" style="fill: var(--map-label);" text-anchor="middle">Lanusse</text>
+                <text x="270" y="42" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" style="fill: var(--map-label);" text-anchor="middle">Victoria · San Fernando</text>
+
+                <!-- Marcador Real Club Espacio Bienestar -->
+                <circle cx="270" cy="175" r="34" style="fill: var(--gold-satin);" fill-opacity="0.18" />
+                <circle cx="270" cy="175" r="19" fill="#22201E" style="stroke: var(--gold-satin);" stroke-width="3" />
+                <text x="270" y="180" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#FAF8F4" text-anchor="middle">RC</text>
+
+                <!-- Tarjeta flotante dentro del plano -->
+                <rect x="135" y="206" width="270" height="56" rx="10" style="fill: var(--bg-surface); stroke: var(--gold-border);" stroke-width="1.5" />
+                <text x="270" y="229" font-family="Georgia, serif" font-size="13.5" font-weight="700" style="fill: var(--text-primary);" text-anchor="middle">Real Club – Espacio Bienestar</text>
+                <text x="270" y="248" font-family="Segoe UI, sans-serif" font-size="11.5" style="fill: var(--gold-satin);" font-weight="600" text-anchor="middle">Lanusse 818 · Victoria, Zona Norte</text>
+              </svg>
+            </div>
+            <div class="map-caption">
+              <span>Zona residencial tranquila en Victoria, Partido de San Fernando.</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Lanusse+818,+Victoria,+San+Fernando,+Buenos+Aires"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color: var(--gold-satin); font-weight: 600;"
+              >
+                Ver indicaciones cómo llegar ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="brand">
+            <span class="brand-monogram" aria-hidden="true">RC</span>
+            <span class="brand-text">
+              <span class="brand-name">Real Club</span>
+              <span class="brand-sub">Espacio Bienestar · Victoria</span>
+            </span>
+          </div>
+          <p class="footer-brand-desc">
+            Estudio de entrenamiento personalizado y rehabilitación física para adultos mayores. Atención cercana y turnos fijos en Victoria, San Fernando.
+          </p>
+        </div>
+
+        <ul class="footer-links" aria-label="Enlaces del pie de página">
+          <li><a href="#planes">Planes y Valores</a></li>
+          <li><a href="#propuesta">Cómo trabajamos</a></li>
+          <li><a href="#horarios">Horarios</a></li>
+          <li><a href="#preguntas-frecuentes">Preguntas Frecuentes</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> Real Club – Espacio Bienestar. Lanusse 818, Victoria, San Fernando (Buenos Aires).</span>
+        <span>Atención con reserva previa de turno fijo.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de consulta rápida -->
+  <a
+    href="https://wa.me/5491127838713?text=Hola%2C%20quiero%20hacer%20una%20consulta%20para%20Real%20Club%20%E2%80%93%20Espacio%20Bienestar%20en%20Victoria."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa js-wa-link"
+    data-wa-msg="Hola, quiero hacer una consulta para Real Club – Espacio Bienestar en Victoria."
+    aria-label="Consultar por WhatsApp"
+  >
+    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- ========================================================================
+       JAVASCRIPT INTEGRADO (SIN DEPENDENCIAS EXTERNAS)
+       ======================================================================== -->
+  <script>
+    (function () {
+      /* Configuración centralizada del número de WhatsApp del estudio (formato internacional sin +) */
+      var WHATSAPP_NUMBER = '5491127838713';
+
+      function buildWaUrl(message) {
+        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+      }
+
+      /* Sincronizar todos los enlaces de WhatsApp desde data-wa-msg */
+      var waLinks = document.querySelectorAll('.js-wa-link');
+      waLinks.forEach(function (link) {
+        var msg = link.getAttribute('data-wa-msg');
+        if (msg) {
+          link.setAttribute('href', buildWaUrl(msg));
+        }
+      });
+
+      /* 1. MODO CLARO / MODO OSCURO */
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggleBtn');
+      var themeLabel = document.getElementById('themeToggleLabel');
+      var metaTheme = document.getElementById('metaThemeColor');
+
+      function applyThemeUI(theme) {
+        var isDark = theme === 'dark';
+        root.setAttribute('data-theme', theme);
+        if (themeBtn) {
+          themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+        if (themeLabel) {
+          themeLabel.textContent = isDark ? 'Claro' : 'Oscuro';
+        }
+        if (metaTheme) {
+          metaTheme.setAttribute('content', isDark ? '#171615' : '#FAF8F4');
+        }
+      }
+
+      applyThemeUI(root.getAttribute('data-theme') || 'light');
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          applyThemeUI(next);
+          try {
+            localStorage.setItem('rc-bienestar-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      /* 2. MENÚ MÓVIL ACCESIBLE */
+      var mobileBtn = document.getElementById('mobileMenuBtn');
+      var mobileDrawer = document.getElementById('mobileNavDrawer');
+      var iconOpen = document.getElementById('menuIconOpen');
+      var iconClose = document.getElementById('menuIconClose');
+
+      function closeMobileMenu() {
+        if (!mobileDrawer || !mobileBtn) return;
+        mobileDrawer.classList.remove('is-open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        if (iconOpen) iconOpen.style.display = '';
+        if (iconClose) iconClose.style.display = 'none';
+      }
+
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          var expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+          if (expanded) {
+            closeMobileMenu();
+          } else {
+            mobileDrawer.classList.add('is-open');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+            if (iconOpen) iconOpen.style.display = 'none';
+            if (iconClose) iconClose.style.display = '';
+          }
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (navAnchor) {
+          navAnchor.addEventListener('click', closeMobileMenu);
+        });
+      }
+
+      /* 3. PRESELECCIÓN DE FRANJA HORARIA EN SECCIÓN HORARIOS */
+      var slotButtons = document.querySelectorAll('.slot-btn');
+      var scheduleWaBtn = document.getElementById('scheduleWaBtn');
+      var slotHelperText = document.getElementById('slotHelperText');
+      var selectedSlot = null;
+
+      slotButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var slotValue = btn.getAttribute('data-slot');
+          if (selectedSlot === slotValue) {
+            selectedSlot = null;
+            btn.classList.remove('is-selected');
+          } else {
+            selectedSlot = slotValue;
+            slotButtons.forEach(function (b) { b.classList.remove('is-selected'); });
+            btn.classList.add('is-selected');
+          }
+
+          if (scheduleWaBtn && slotHelperText) {
+            if (selectedSlot) {
+              var customMsg = 'Hola, quiero consultar disponibilidad para el turno fijo de las ' + selectedSlot + ' en Real Club Espacio Bienestar Victoria.';
+              scheduleWaBtn.setAttribute('href', buildWaUrl(customMsg));
+              scheduleWaBtn.textContent = 'Consultar turno de las ' + selectedSlot + ' por WhatsApp';
+              slotHelperText.textContent = 'Horario seleccionado: ' + selectedSlot + ' (lunes a viernes, sujeto a disponibilidad).';
+            } else {
+              var defaultMsg = 'Hola, quiero consultar qué días y horarios fijos tienen disponibles en Real Club Espacio Bienestar Victoria.';
+              scheduleWaBtn.setAttribute('href', buildWaUrl(defaultMsg));
+              scheduleWaBtn.textContent = 'Consultar disponibilidad de horarios';
+              slotHelperText.textContent = 'Podés tocar un horario arriba para preseleccionarlo o consultar directamente disponibilidad general:';
+            }
+          }
+        });
+      });
+
+      /* 4. ACORDEÓN DE PREGUNTAS FRECUENTES (FAQ) */
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var parentItem = trigger.closest('.faq-item');
+          var isOpen = parentItem.classList.contains('is-open');
+
+          /* Cerrar otros ítems para mantener lectura limpia */
+          document.querySelectorAll('.faq-item').forEach(function (item) {
+            item.classList.remove('is-open');
+            var btn = item.querySelector('.faq-trigger');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isOpen) {
+            parentItem.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      /* 5. AÑO ACTUAL EN FOOTER */
+      var yearSpan = document.getElementById('currentYear');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+    })();
+  </script>
+</body>
+</html>
